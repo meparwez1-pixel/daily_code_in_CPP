@@ -1,3 +1,4 @@
 # Ignore all C++ executable files
 *.exe
+# Ignore CPH extension files
 *.cph
