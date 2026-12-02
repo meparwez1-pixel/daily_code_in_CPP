@@ -1,0 +1,25 @@
+
+class BSTIterator {
+public:
+stack<TreeNode*> s;
+void storeleftnode(TreeNode *root){
+        while(root != NULL){
+            s.push(root);
+            root = root->left;
+        }
+    }
+    BSTIterator(TreeNode* root) {
+        storeleftnode(root);
+    }
+    
+    int next() {
+        TreeNode* ans = s.top();
+        s.pop();
+        storeleftnode(ans->right);
+        return ans->val;
+    }
+    
+    bool hasNext() {
+       return !s.empty();
+    }
+};
